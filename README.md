@@ -12,7 +12,7 @@ stock firmware update files and the radio itself.
 > details, patch offsets or flashable images. This is deliberate: the
 > vendor code is not mine to publish, and a bad image can brick a radio.
 
-## Results 
+## Results
 
 | Milestone | Status |
 |---|---|
@@ -21,7 +21,15 @@ stock firmware update files and the radio itself.
 | Module triggers a beacon on demand through the radio's own TX path | verified |
 | Smart beaconing on real GNSS, urban route | verified |
 | Custom radio alias shown in the menu | verified |
-| Menu entry *Timed Beacon: OFF / ON / Smart* | built, awaiting field test |
+| Menu entry *Timed Beacon: OFF / ON / Smart* | verified (ON, Smart) |
+| APRS receive in the module, stations shown on the radio | verified |
+| Timed beacons digipeated (longer preamble, longer PTT window) | verified |
+| Repeater echo detection + one retry, statistics in the station list | verified |
+| Auto exit from menus after 60 s, so beacons keep going | verified |
+| Speaker mute for APRS frames (menu *RX Auto Popup*, 4 options) | verified, not every mode separately |
+| Double beep on repeater echo, early PTT release after the frame | built, awaiting field test |
+
+Details and test conditions: [docs/results.md](docs/results.md).
 
 ## How it works (short)
 
@@ -29,8 +37,9 @@ stock firmware update files and the radio itself.
  GNSS ──NMEA──▶ APRS module (ARM MCU) ──SLIP/UART──▶ main SoC (JieLi AC695X)
                  │  RMC parser                         │  menu, config, PTT, RF
                  │  smart beacon scheduler ──"TX now"─▶│  stock beacon timer path
+                 │  AFSK RX + echo detect ──"retry"──▶ │  retry only for timer beacons
                  └◀────────── AX.25 frame ─────────────┘
-                 AFSK 1200 Bd modem ──▶ RF
+                 AFSK 1200 Bd modem ◀──▶ RF
 ```
 
 The module decides *when* to transmit. The SoC still owns *how*:
@@ -48,6 +57,7 @@ Details: [docs/architecture.md](docs/architecture.md).
 | [src/smartbeacon.c](src/smartbeacon.c) | beacon scheduler (portable C99, no hardware deps) |
 | [src/nmea_rmc.c](src/nmea_rmc.c) | streaming RMC parser, no buffers, no floats |
 | [test/test_main.c](test/test_main.c) | host-side tests |
+| [AGENTS.md](AGENTS.md) | rules and workflow for contributors and AI coding agents |
 
 ```sh
 make test      # gcc or clang
