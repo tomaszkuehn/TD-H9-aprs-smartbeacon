@@ -2,6 +2,8 @@
  * smartbeacon.h - speed/turn driven APRS beacon scheduler.
  *
  * Portable, hardware independent core of the TD-H9 smart beaconing module.
+ * Algorithm: SmartBeaconing by Tony Arnerich (KD7TA) and Steve Bragg
+ * (KA9MVA), HamHUD Nichetronix; see smartbeacon.c.
  * The caller feeds GNSS state once per second and transmits a position
  * report whenever sb_tick() returns 1.
  */

@@ -55,6 +55,8 @@ stock mechanism; nothing bypasses the radio's own TX path.
 
 ### Smart beaconing
 
+The scheduling rules follow the SmartBeaconing algorithm by Tony Arnerich
+(KD7TA) and Steve Bragg (KA9MVA); see Credits in the [README](../README.md).
 A small handler in the SoC, on the module's trigger, advances the **stock
 beacon timer** past its threshold. The transmission then follows the stock,
 already proven path, with the user's Timed Beacon interval kept as a safety

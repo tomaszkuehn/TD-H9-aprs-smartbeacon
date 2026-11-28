@@ -1,6 +1,11 @@
 /*
  * smartbeacon.c - speed/turn driven APRS beacon scheduler.
  *
+ * Based on the SmartBeaconing algorithm by Tony Arnerich (KD7TA) and
+ * Steve Bragg (KA9MVA), HamHUD Nichetronix. Independent integer-only
+ * implementation written from the published description; guard time,
+ * stop beacon and fix beacon are additions of this project.
+ *
  * Rules (checked once per second, never closer than guard_s apart):
  *  - parked (< park_kmh10) or no fix: every park_s
  *  - moving: interval = dist_k / speed, clamped to [fast_s, park_s]

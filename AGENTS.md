@@ -34,6 +34,9 @@ A change that breaks any of these must not be committed:
 5. **No GPL code in `src/`.** The module's RX demodulator is derived from LibAPRS/BeRTOS (GPL). The code here is MIT, so do not copy or translate any of it. Write it fresh, from a description.
 6. **No personal data** beyond what the author has already published: name, callsign SP3FHI and the LinkedIn link in `README.md`. No e-mail addresses, locations of the author or other people's callsigns from logs.
 7. **No unverified claims as results.** See section 5.
+8. **Keep the attributions.** The SmartBeaconing credit (README *Credits*,
+   `src/smartbeacon.[ch]` headers) and the *Disclaimer* section stay in place;
+   any new idea taken from someone else's work gets a credit in the same way.
 
 Before every commit run:
 

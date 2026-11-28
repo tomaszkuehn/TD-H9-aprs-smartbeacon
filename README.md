@@ -88,10 +88,37 @@ If you use or build on this work, please credit the author and link to this
 repository. GitHub's **"Cite this repository"** button (from
 [CITATION.cff](CITATION.cff)) gives a ready-made citation.
 
+## Credits
+
+The beacon scheduling rules follow the **SmartBeaconing** algorithm by
+Tony Arnerich (KD7TA) and Steve Bragg (KA9MVA) of HamHUD Nichetronix: a
+beacon rate that rises with speed and "corner pegging" with a turn threshold
+that shrinks as speed grows. `src/smartbeacon.c` is an independent
+implementation written from the published description of the algorithm,
+with integer-only arithmetic and a few additions (a guard time, one beacon
+after stopping, an immediate beacon when the GNSS fix appears).
+"SmartBeaconing" is the name its authors gave the algorithm and may be
+their trademark; it is used here only to identify the algorithm.
+
 ## Disclaimer
 
-Independent hobby project for interoperability and education, not affiliated
-with the radio manufacturer. Transmitting requires an amateur radio licence.
+- Independent hobby project for interoperability and education. It is not
+  affiliated with, endorsed by or supported by the radio manufacturer or
+  any chip vendor.
+- TIDRADIO, TD-H9, JieLi, BK4819 and other product names are the property
+  of their respective owners and are used only to identify the hardware.
+- The reverse engineering was done on the author's own radio, only to make
+  an independently written program work together with it. This repository
+  contains no vendor code, no firmware or parts of it, no keys and no
+  information that would let anyone rebuild or modify the vendor firmware.
+- Any change to a radio's firmware may affect its compliance with radio
+  equipment rules (in the EU the Radio Equipment Directive) and may void the
+  warranty. Whoever modifies or operates a radio is responsible for that.
+- Transmitting requires an amateur radio licence and must follow the rules
+  of your country (frequencies, power, APRS network conventions).
+- Everything here is provided "as is", without any warranty (see
+  [LICENSE](LICENSE) and [LICENSE-DOCS.md](LICENSE-DOCS.md)). The author
+  accepts no liability for damage to equipment or for any use of this work.
 
 ## License
 
