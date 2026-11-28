@@ -26,8 +26,8 @@ Status as of 2026-11-28.
 | Auto exit from menu after 60 s | leave the radio in a menu | returns to the main screen, beacons resume | verified |
 | Speaker mute for APRS frames | APRS channel with traffic, other band active | APRS channel silent, other band audible, frames still decoded | verified |
 | *RX Auto Popup* OFF / ON / Mute / ON+Mute | menu with 4 options | marks drawn, choice persists; not every mode tested separately | partly verified |
-| Double beep on repeater echo | beacon repeated by a digi | — | built, awaiting field test |
-| Early PTT release after the frame | fast digi echo right after TX | — | built, awaiting field test |
+| Double beep on repeater echo | beacon repeated by a digi | double beep when the echo comes back | verified |
+| Early PTT release after the frame | fast digi echo right after TX | PTT drops when the module reports the end of the frame; the echo is heard | verified |
 
 Mic muting during the frame turned out to be unnecessary: the field test
 showed the microphone is effectively silent while the module drives the

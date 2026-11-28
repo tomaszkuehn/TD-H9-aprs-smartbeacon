@@ -76,9 +76,9 @@ the network when the first copy was in fact repeated.
 
 The SoC keys the transmitter for a window computed from the frame length plus
 a fixed margin. The longer preamble used up most of that margin, so the
-margin was increased. The next build lets the module report the end of the
-audio so the SoC can release PTT early, with the full window kept as the
-fallback for an older module.
+margin was increased. The module now reports the end of the audio, so the
+SoC releases PTT early and a fast digipeater echo is not lost under our own
+carrier. Without that report (older module) the full window still applies.
 
 ### Speaker mute
 

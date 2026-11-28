@@ -33,7 +33,7 @@ stock firmware update files and the radio itself.
 | Repeater echo detection + one retry, statistics in the station list | verified |
 | Auto exit from menus after 60 s, so beacons keep going | verified |
 | Speaker mute for APRS frames (menu *RX Auto Popup*, 4 options) | verified, not every mode separately |
-| Double beep on repeater echo, early PTT release after the frame | built, awaiting field test |
+| Double beep on repeater echo, early PTT release after the frame | verified |
 
 Details and test conditions: [docs/results.md](docs/results.md).
 
